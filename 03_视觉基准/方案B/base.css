@@ -1,0 +1,28 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--work);color:var(--ink);font:400 var(--body)/var(--leading) var(--font)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:var(--leading-heading)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a,input,summary,select,textarea{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button,select,summary{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+img{display:block;max-width:100%;height:auto}
+input,textarea,select,[role=tabpanel],main{min-width:0}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+[hidden]{display:none!important}
+*{scrollbar-color:var(--soft-ink) transparent;scrollbar-width:thin}
+.frame{width:min(calc(100% - var(--gutter)*2),var(--frame));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--control);padding:var(--s-2) var(--s-4);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--navy);background:var(--white);font-weight:650;transition:background var(--speed),border var(--speed),color var(--speed)}
+.btn:hover{background:var(--brand-soft);border-color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--white)}
+.btn.primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.num,output{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.brand-plate{display:inline-flex;align-items:center;justify-content:center;min-width:103px;padding:var(--s-1) var(--s-2);border-radius:var(--r-sm);background:var(--white)}
+.brand-plate img{width:102px;height:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+

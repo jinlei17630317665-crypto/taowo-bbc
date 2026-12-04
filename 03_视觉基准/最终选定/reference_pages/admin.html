@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理工作台｜韬沃 BBC 多商户商城系统（方案 A · 韬沃蓝境）</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--tw-canvas);
+    }
+    .app-shell {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 74px 186px minmax(0, 1fr);
+      min-height: calc(100vh - 36px);
+    }
+    /* 第一轨：纯白窄图标主导航 */
+    .rail-primary {
+      background: var(--tw-surface);
+      border-right: 1px solid var(--tw-line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 6px;
+      gap: 4px;
+    }
+    .rail-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, #0874c9 0%, #065ca4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 14px rgba(8, 116, 201, 0.24);
+    }
+    .rail-btn {
+      width: 60px;
+      padding: 8px 4px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--tw-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      transition: all var(--dur-fast) var(--ease-ui);
+    }
+    .rail-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+    .rail-btn:hover {
+      background: var(--tw-canvas);
+      color: var(--tw-primary);
+    }
+    .rail-btn.active {
+      background: var(--tw-primary-soft);
+      color: var(--tw-primary);
+      font-weight: 700;
+    }
+
+    /* 第二轨：浅冰蓝柔和二级菜单 */
+    .rail-sub {
+      background: #fafcff;
+      border-right: 1px solid var(--tw-line);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .rail-sub-title {
+      font-size: var(--text-md);
+      font-weight: 700;
+      color: var(--tw-ink-strong);
+      padding: 2px 8px 10px;
+      border-bottom: 1px solid var(--tw-line-subtle);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .rail-sub-title small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--tw-primary);
+      background: var(--tw-primary-soft);
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+    }
+    .sub-link {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--tw-ink-secondary);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--dur-fast);
+    }
+    .sub-link:hover {
+      background: var(--tw-primary-tint);
+      color: var(--tw-primary);
+    }
+    .sub-link.active {
+      background: var(--tw-primary);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(8, 116, 201, 0.22);
+    }
+    .sub-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 116, 201, 0.12);
+      color: var(--tw-primary);
+    }
+    .sub-link.active .sub-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* 主工作区 */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      height: 58px;
+      background: var(--tw-surface);
+      border-bottom: 1px solid var(--tw-line);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .topbar-logo {
+      height: 24px;
+      width: auto;
+    }
+    .topbar-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--tw-line-strong);
+    }
+    .portal-switcher {
+      display: inline-flex;
+      background: var(--tw-canvas);
+      border: 1px solid var(--tw-line);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+    .portal-pill {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--tw-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--dur-fast);
+    }
+    .portal-pill.active {
+      background: var(--tw-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(8, 116, 201, 0.25);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: var(--tw-surface-sub);
+      border: 1px solid var(--tw-line);
+      color: var(--tw-muted);
+      font-size: var(--text-xs);
+      width: 176px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .search-box kbd {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--tw-surface);
+      border: 1px solid var(--tw-line);
+      color: var(--tw-subtle);
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 5px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--tw-line);
+      background: var(--tw-surface);
+      font-size: var(--text-xs);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .avatar-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--tw-primary-soft);
+      color: var(--tw-primary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .content-scroll {
+      padding: 20px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+    .page-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .page-banner h1 {
+      margin: 0 0 2px;
+      font-size: 20px;
+      color: var(--tw-ink-strong);
+    }
+    .page-banner p {
+      margin: 0;
+      font-size: var(--text-xs);
+      color: var(--tw-muted);
+    }
+    .view-tabs {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--tw-surface);
+      border: 1px solid var(--tw-line);
+      padding: 4px;
+      border-radius: var(--radius-md);
+    }
+    .view-tab {
+      border: none;
+      background: transparent;
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--tw-muted);
+      cursor: pointer;
+    }
+    .view-tab.active {
+      background: var(--tw-primary-soft);
+      color: var(--tw-primary);
+    }
+
+    /* 6 KPI 卡片网格 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--tw-primary);
+    }
+    .kpi-card.tone-teal::before { background: var(--tw-teal); }
+    .kpi-card.tone-gold::before { background: var(--tw-gold); }
+    .kpi-card.tone-danger::before { background: var(--tw-danger); }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      color: var(--tw-muted);
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--tw-ink-strong);
+      letter-spacing: -0.02em;
+    }
+    .kpi-foot {
+      font-size: var(--text-xs);
+      color: var(--tw-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* 概况下部双栏 */
+    .overview-lower {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 16px;
+    }
+    .panel {
+      padding: 18px 20px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: var(--text-md);
+      color: var(--tw-ink-strong);
+    }
+    .todo-group {
+      background: var(--tw-surface-sub);
+      border: 1px solid var(--tw-line-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-bottom: 10px;
+    }
+    .todo-group:last-child { margin-bottom: 0; }
+    .todo-group h3 {
+      margin: 0 0 8px;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--tw-muted);
+    }
+    .todo-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: var(--text-sm);
+    }
+    .todo-item {
+      cursor: pointer;
+      color: var(--tw-ink-secondary);
+    }
+    .todo-item strong {
+      color: var(--tw-primary);
+      font-size: 16px;
+      margin-left: 4px;
+    }
+    .todo-item.warn strong { color: var(--tw-danger); }
+
+    .trend-tabs {
+      display: inline-flex;
+      background: var(--tw-surface-sub);
+      border: 1px solid var(--tw-line);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+    .trend-tab {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: var(--text-xs);
+      color: var(--tw-muted);
+      cursor: pointer;
+    }
+    .trend-tab.active {
+      background: var(--tw-surface);
+      color: var(--tw-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+    .chart-box {
+      width: 100%;
+      height: 224px;
+    }
+
+    /* 表格工具条与状态筛选 */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .thumb-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 220px;
+    }
+    .thumb-cell img {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      border: 1px solid var(--tw-line);
+      flex-shrink: 0;
+    }
+    .thumb-title {
+      font-weight: 600;
+      color: var(--tw-ink-strong);
+      font-size: var(--text-sm);
+      line-height: 1.35;
+    }
+    .thumb-sub {
+      font-size: 11px;
+      color: var(--tw-subtle);
+    }
+    .footer-bar {
+      text-align: center;
+      padding: 8px 0 4px;
+      font-size: var(--text-xs);
+      color: var(--tw-subtle);
+    }
+    .kv-list {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 10px 12px;
+      font-size: var(--text-sm);
+      margin-bottom: 16px;
+    }
+    .kv-list .k { color: var(--tw-muted); }
+    .kv-list .v { color: var(--tw-ink-strong); font-weight: 500; }
+
+    @media (max-width: 1120px) {
+      .app-shell { grid-template-columns: 68px 160px minmax(0, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview-lower { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="benchmark-nav">
+    <div><strong>方案 A · 韬沃蓝境</strong>（三端统一云台后台 · 实时演示平台/商家/门店切换）</div>
+    <div class="benchmark-nav-links">
+      <a href="login.html">① 三端登录门户</a>
+      <a href="admin.html" class="active">② 三端管理后台</a>
+      <a href="store-pc.html">③ PC 买家商城</a>
+      <a href="store-h5.html">④ 移动端 H5 商城</a>
+    </div>
+  </nav>
+
+  <div class="app-shell">
+    <aside class="rail-primary" id="primaryRail"></aside>
+    <aside class="rail-sub" id="subRail"></aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <img src="assets/taowo_logo.png" alt="韬沃科技" class="topbar-logo" />
+          <span class="topbar-divider"></span>
+          <div class="portal-switcher" id="portalSwitcher">
+            <button class="portal-pill active" data-portal="platform" type="button">平台端 · 14模块</button>
+            <button class="portal-pill" data-portal="merchant" type="button">商家端 · 6模块</button>
+            <button class="portal-pill" data-portal="shopadmin" type="button">门店端 · 8模块</button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box"><span>搜索菜单 / 订单</span><kbd>Ctrl+K</kbd></div>
+          <div class="user-chip">
+            <span class="avatar-dot">沃</span>
+            <span id="userLabel">15000223499 · 平台超管</span>
+          </div>
+          <a href="login.html" class="btn btn-sm">退出</a>
+        </div>
+      </header>
+
+      <main class="content-scroll">
+        <div class="page-banner">
+          <div>
+            <h1 id="pageTitle">平台经营概况</h1>
+            <p id="pageSub">韬沃科技运营总部 · 企业级多商户全渠道采销协同底座</p>
+          </div>
+          <div class="view-tabs" id="viewTabs">
+            <button class="view-tab active" data-view="overview" type="button">经营概况大盘</button>
+            <button class="view-tab" data-view="goods" type="button">商品管理与审核</button>
+            <button class="view-tab" data-view="orders" type="button">订单履约与售后</button>
+            <button class="view-tab" data-view="finance" type="button">结算与斗拱分账</button>
+          </div>
+        </div>
+
+        <div id="viewContainer"></div>
+
+        <div class="footer-bar">© 2026 韬沃科技 · 韬沃 BBC 多商户商城系统 · 400-616-2108</div>
+      </main>
+    </section>
+  </div>
+
+  <div class="drawer-mask" id="drawerMask">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <strong id="drawerTitle">详情操作</strong>
+        <button class="btn btn-sm" id="closeDrawer" type="button">关闭</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { PORTAL_MENUS, PRODUCTS, ORDERS, SETTLEMENTS, KPI_BY_PORTAL, TREND_7D } from './data.mjs';
+
+    const ICONS = {
+      grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+      box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.2L12 12l8.7-4.8M12 22V12"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+      users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+      store: '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',
+      truck: '<rect x="1" y="4" width="15" height="12" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/>',
+      tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/>',
+      edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+      wallet: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4"/>',
+      chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+      layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>',
+      gift: '<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+      layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    };
+
+    const params = new URLSearchParams(location.search);
+    const initView = ['overview', 'goods', 'orders', 'finance'].includes(params.get('view')) ? params.get('view') : 'overview';
+    const viewToMod = { overview: 'dashboard', goods: 'goods', orders: 'order', finance: 'finance' };
+    const state = {
+      portal: ['platform', 'merchant', 'shopadmin'].includes(params.get('portal')) ? params.get('portal') : 'platform',
+      view: initView,
+      activeMod: viewToMod[initView] || 'dashboard',
+      activeSub: '',
+      trendMetric: 'users',
+      goodsFilter: '全部',
+      orderFilter: '全部',
+      products: PRODUCTS.map(p => ({ ...p })),
+      orders: ORDERS.map(o => ({ ...o })),
+    };
+
+    const primaryRail = document.getElementById('primaryRail');
+    const subRail = document.getElementById('subRail');
+    const viewContainer = document.getElementById('viewContainer');
+    const drawerMask = document.getElementById('drawerMask');
+    const drawerTitle = document.getElementById('drawerTitle');
+    const drawerBody = document.getElementById('drawerBody');
+    const drawerFoot = document.getElementById('drawerFoot');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function openDrawer(title, bodyHtml, footHtml) {
+      drawerTitle.textContent = title;
+      drawerBody.innerHTML = bodyHtml;
+      drawerFoot.innerHTML = footHtml;
+      drawerMask.classList.add('open');
+    }
+    function closeDrawer() {
+      drawerMask.classList.remove('open');
+    }
+    document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+    drawerMask.addEventListener('click', (e) => { if (e.target === drawerMask) closeDrawer(); });
+
+    function renderMenus() {
+      const cfg = PORTAL_MENUS[state.portal];
+      if (!cfg.modules.some(m => m.id === state.activeMod)) {
+        state.activeMod = cfg.modules[0].id;
+      }
+      const mod = cfg.modules.find(m => m.id === state.activeMod) || cfg.modules[0];
+      if (!mod.subs.includes(state.activeSub)) state.activeSub = mod.subs[0];
+
+      primaryRail.innerHTML = `<div class="rail-mark" title="韬沃 BBC">沃</div>` + cfg.modules.map(m => `
+        <button class="rail-btn ${m.id === state.activeMod ? 'active' : ''}" data-mod="${m.id}" type="button">
+          <svg viewBox="0 0 24 24">${ICONS[m.icon] || ICONS.grid}</svg>
+          <span>${m.name}</span>
+        </button>
+      `).join('');
+
+      subRail.innerHTML = `
+        <div class="rail-sub-title">
+          <span>${mod.name}</span>
+          <small>${mod.subs.length} 项</small>
+        </div>
+        ${mod.subs.map(s => `
+          <button class="sub-link ${s === state.activeSub ? 'active' : ''}" data-sub="${s}" type="button">
+            <span>${s}</span>
+            ${s.includes('审核') ? '<span class="sub-count">3</span>' : (s.includes('售后') ? '<span class="sub-count">2</span>' : '')}
+          </button>
+        `).join('')}
+      `;
+
+      document.getElementById('userLabel').textContent = `${cfg.account} · ${cfg.role}`;
+      document.querySelectorAll('#portalSwitcher .portal-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.portal === state.portal);
+      });
+
+      primaryRail.querySelectorAll('.rail-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeMod = btn.dataset.mod;
+          if (state.activeMod === 'goods') state.view = 'goods';
+          else if (state.activeMod === 'order') state.view = 'orders';
+          else if (state.activeMod === 'finance') state.view = 'finance';
+          else if (state.activeMod === 'dashboard') state.view = 'overview';
+          renderAll();
+        });
+      });
+
+      subRail.querySelectorAll('.sub-link').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSub = btn.dataset.sub;
+          if (state.activeSub.includes('商品')) state.view = 'goods';
+          else if (state.activeSub.includes('订单') || state.activeSub.includes('售后')) state.view = 'orders';
+          else if (state.activeSub.includes('结算') || state.activeSub.includes('分账') || state.activeSub.includes('交易单')) state.view = 'finance';
+          else state.view = 'overview';
+          renderAll();
+        });
+      });
+    }
+
+    function buildTrendSvg(values, dates) {
+      const w = 520, h = 210, padL = 38, padR = 16, padT = 18, padB = 30;
+      const max = Math.max(...values) * 1.18;
+      const xs = values.map((_, i) => padL + (i * (w - padL - padR)) / (values.length - 1));
+      const ys = values.map(v => padT + (h - padT - padB) * (1 - v / max));
+      const pts = xs.map((x, i) => `${x.toFixed(1)},${ys[i].toFixed(1)}`).join(' ');
+      const area = `M ${xs[0]},${h - padB} L ` + xs.map((x, i) => `${x.toFixed(1)},${ys[i].toFixed(1)}`).join(' L ') + ` L ${xs[xs.length - 1]},${h - padB} Z`;
+      const gridLines = [0, 0.33, 0.66, 1].map(r => {
+        const y = padT + (h - padT - padB) * (1 - r);
+        const val = Math.round(max * r);
+        return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#dce5f0" stroke-dasharray="3 3"/><text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#748497">${val}</text>`;
+      }).join('');
+      const xLabels = dates.map((d, i) => `<text x="${xs[i]}" y="${h - 8}" text-anchor="middle" font-size="11" fill="#586574">${d}</text>`).join('');
+      const dots = xs.map((x, i) => `<circle cx="${x}" cy="${ys[i]}" r="4.5" fill="#ffffff" stroke="#0874c9" stroke-width="2.5"/><text x="${x}" y="${ys[i] - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="#132234">${values[i]}</text>`).join('');
+      return `
+        <svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="twArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0874c9" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#0874c9" stop-opacity="0.01"/>
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <path d="${area}" fill="url(#twArea)"/>
+          <polyline fill="none" stroke="#0874c9" stroke-width="2.6" stroke-linejoin="round" points="${pts}"/>
+          ${dots}
+          ${xLabels}
+        </svg>
+      `;
+    }
+
+    function renderOverview() {
+      const kpis = KPI_BY_PORTAL[state.portal];
+      const pendingAudit = state.products.filter(p => p.status === '待平台审核').length;
+      const lowStock = state.products.filter(p => p.status === '库存预警').length;
+      const pendingShip = state.orders.filter(o => o.status === '待发货').length;
+      const afterSales = state.orders.filter(o => o.status.includes('售后') || o.status.includes('退款')).length;
+
+      viewContainer.innerHTML = `
+        <div class="kpi-grid">
+          ${kpis.map(k => `
+            <div class="card kpi-card tone-${k.tone}">
+              <div class="kpi-head">
+                <span>${k.label}</span>
+                <span class="badge badge-${k.tone === 'danger' ? 'danger' : (k.tone === 'gold' ? 'gold' : (k.tone === 'teal' ? 'teal' : 'blue'))}">${k.trend}</span>
+              </div>
+              <div class="kpi-val tabular">${k.value}</div>
+              <div class="kpi-foot"><span>${k.sub}</span><span>实时联动</span></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="overview-lower">
+          <div class="card panel">
+            <div class="panel-head">
+              <h2>重要待办与业务预警</h2>
+              <span class="badge badge-blue">全五端同步</span>
+            </div>
+            <div class="todo-group">
+              <h3>订单与售后处理</h3>
+              <div class="todo-items">
+                <span class="todo-item" data-jump="orders">待发货订单 <strong class="tabular">${pendingShip + 18}</strong></span>
+                <span class="todo-item warn" data-jump="orders">待处理退款/售后 <strong class="tabular">${afterSales + 6}</strong></span>
+                <span class="todo-item warn" data-jump="orders">退款失败待重试 <strong class="tabular">1</strong></span>
+              </div>
+            </div>
+            <div class="todo-group">
+              <h3>商品与供应链预警</h3>
+              <div class="todo-items">
+                <span class="todo-item" data-jump="goods">商户待审核商品 <strong class="tabular">${pendingAudit}</strong></span>
+                <span class="todo-item warn" data-jump="goods">库存预警商品 <strong class="tabular">${lowStock} (自营+入驻)</strong></span>
+              </div>
+            </div>
+            <div class="todo-group">
+              <h3>营销与结算状态</h3>
+              <div class="todo-items">
+                <span class="todo-item" data-jump="finance">待复核结算批次 <strong class="tabular">1</strong></span>
+                <span class="todo-item">进行中限时特惠 <strong class="tabular">3</strong></span>
+                <span class="todo-item">可用跨店优惠券 <strong class="tabular">6</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <div class="panel-head">
+              <h2>7 天用户增长趋势</h2>
+              <div class="trend-tabs">
+                <button class="trend-tab ${state.trendMetric === 'users' ? 'active' : ''}" data-m="users" type="button">新增人数</button>
+                <button class="trend-tab ${state.trendMetric === 'vip' ? 'active' : ''}" data-m="vip" type="button">新增 VIP</button>
+                <button class="trend-tab ${state.trendMetric === 'svip' ? 'active' : ''}" data-m="svip" type="button">新增 SVIP</button>
+              </div>
+            </div>
+            <div class="chart-box">${buildTrendSvg(TREND_7D[state.trendMetric], TREND_7D.dates)}</div>
+          </div>
+        </div>
+      `;
+
+      viewContainer.querySelectorAll('.trend-tab').forEach(btn => {
+        btn.addEventListener('click', () => { state.trendMetric = btn.dataset.m; renderOverview(); });
+      });
+      viewContainer.querySelectorAll('[data-jump]').forEach(el => {
+        el.addEventListener('click', () => { state.view = el.dataset.jump; renderAll(); });
+      });
+    }
+
+    function renderGoods() {
+      const rows = state.products.filter(p => state.goodsFilter === '全部' || p.status === state.goodsFilter);
+      viewContainer.innerHTML = `
+        <div class="card panel">
+          <div class="filter-bar">
+            <div class="filter-left">
+              ${['全部', '销售中', '待平台审核', '库存预警'].map(st => `
+                <button class="btn btn-sm ${state.goodsFilter === st ? 'btn-primary' : ''}" data-gf="${st}" type="button">${st}</button>
+              `).join('')}
+            </div>
+            <div class="filter-left">
+              <button class="btn btn-sm btn-primary" id="btnNewGood" type="button">+ 新增商品提报</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>商品信息</th>
+                  <th>类目 / 品牌</th>
+                  <th>所属入驻门店</th>
+                  <th>销售价 / VIP价</th>
+                  <th>库存 / 销量</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(p => `
+                  <tr>
+                    <td>
+                      <div class="thumb-cell">
+                        <img src="${p.img}" alt="${p.title}" />
+                        <div>
+                          <div class="thumb-title">${p.title}</div>
+                          <div class="thumb-sub">${p.id} · ${p.promo}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>${p.cat}<div class="thumb-sub">${p.brand}</div></td>
+                    <td>${p.shop}</td>
+                    <td class="tabular"><strong>¥${p.price}</strong><div class="thumb-sub">VIP ¥${p.vipPrice}</div></td>
+                    <td class="tabular">${p.stock} 件<div class="thumb-sub">已售 ${p.sales}</div></td>
+                    <td>
+                      <span class="badge ${p.status === '销售中' ? 'badge-teal' : (p.status === '待平台审核' ? 'badge-gold' : 'badge-danger')}">${p.status}</span>
+                    </td>
+                    <td>
+                      <button class="btn btn-sm" data-audit="${p.id}" type="button">${p.status === '待平台审核' ? '审核上架' : '查看规格'}</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      viewContainer.querySelectorAll('[data-gf]').forEach(b => {
+        b.addEventListener('click', () => { state.goodsFilter = b.dataset.gf; renderGoods(); });
+      });
+      document.getElementById('btnNewGood').addEventListener('click', () => {
+        showToast('阶段五原型支持完整新建 SKU 表单并实时推送平台审核队列');
+      });
+      viewContainer.querySelectorAll('[data-audit]').forEach(b => {
+        b.addEventListener('click', () => {
+          const item = state.products.find(x => x.id === b.dataset.audit);
+          openDrawer(
+            `商品审阅 · ${item.id}`,
+            `<img src="${item.img}" alt="${item.title}" style="width:100%;height:180px;object-fit:cover;border-radius:10px;border:1px solid var(--tw-line);margin-bottom:14px;"/>
+             <div class="kv-list">
+               <div class="k">商品名称</div><div class="v">${item.title}</div>
+               <div class="k">所属门店</div><div class="v">${item.shop}</div>
+               <div class="k">品牌类目</div><div class="v">${item.cat} / ${item.brand}</div>
+               <div class="k">多规格项</div><div class="v">${item.specs.join(' / ')}</div>
+               <div class="k">价格策略</div><div class="v tabular">零售 ¥${item.price} ｜ SVIP ¥${item.vipPrice} ｜ 划线 ¥${item.marketPrice}</div>
+               <div class="k">当前状态</div><div class="v">${item.status}</div>
+             </div>`,
+            item.status === '待平台审核'
+              ? `<button class="btn btn-danger-ghost" id="btnReject" type="button">驳回整改</button><button class="btn btn-teal" id="btnApprove" type="button">审核通过并同步前台上架</button>`
+              : `<button class="btn btn-primary" id="btnDone" type="button">确认</button>`
+          );
+          const btnApprove = document.getElementById('btnApprove');
+          if (btnApprove) btnApprove.addEventListener('click', () => {
+            item.status = '销售中';
+            closeDrawer();
+            renderGoods();
+            showToast(`已审核通过「${item.title}」，PC 与移动 H5 商城同步上架`);
+          });
+          const btnReject = document.getElementById('btnReject');
+          if (btnReject) btnReject.addEventListener('click', () => {
+            closeDrawer();
+            showToast('已记录驳回意见并通知入驻门店端修改');
+          });
+          const btnDone = document.getElementById('btnDone');
+          if (btnDone) btnDone.addEventListener('click', closeDrawer);
+        });
+      });
+    }
+
+    function renderOrders() {
+      const rows = state.orders.filter(o => state.orderFilter === '全部' || o.status === state.orderFilter);
+      viewContainer.innerHTML = `
+        <div class="card panel">
+          <div class="filter-bar">
+            <div class="filter-left">
+              ${['全部', '待发货', '待收货', '售后中', '退款失败待处理', '已完成'].map(st => `
+                <button class="btn btn-sm ${state.orderFilter === st ? 'btn-primary' : ''}" data-of="${st}" type="button">${st}</button>
+              `).join('')}
+            </div>
+            <div class="filter-left">
+              <button class="btn btn-sm" id="btnExportOrd" type="button">批量导出订单</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>订单编号 / 时间</th>
+                  <th>归属门店 / 商户</th>
+                  <th>商品摘要</th>
+                  <th>买家会员</th>
+                  <th>实付金额</th>
+                  <th>订单状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(o => `
+                  <tr>
+                    <td class="tabular"><strong>${o.id}</strong><div class="thumb-sub">${o.time}</div></td>
+                    <td>${o.shop}<div class="thumb-sub">${o.merchant}</div></td>
+                    <td>${o.item}</td>
+                    <td>${o.buyer}<div class="thumb-sub">${o.phone}</div></td>
+                    <td class="tabular"><strong>¥${o.amount.toFixed(2)}</strong><div class="thumb-sub">${o.payType}</div></td>
+                    <td><span class="badge ${o.status === '已完成' ? 'badge-teal' : (o.status === '待发货' ? 'badge-blue' : (o.status.includes('退') || o.status.includes('售后') ? 'badge-danger' : 'badge-gold'))}">${o.status}</span></td>
+                    <td><button class="btn btn-sm" data-ord="${o.id}" type="button">${o.status === '待发货' ? '立即发货' : '订单详情'}</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      viewContainer.querySelectorAll('[data-of]').forEach(b => {
+        b.addEventListener('click', () => { state.orderFilter = b.dataset.of; renderOrders(); });
+      });
+      document.getElementById('btnExportOrd').addEventListener('click', () => showToast('已加入导出任务队列（可在 设置 → 导出列表 下载）'));
+      viewContainer.querySelectorAll('[data-ord]').forEach(b => {
+        b.addEventListener('click', () => {
+          const o = state.orders.find(x => x.id === b.dataset.ord);
+          openDrawer(
+            `订单履约 · ${o.id}`,
+            `<div class="kv-list">
+               <div class="k">下单时间</div><div class="v tabular">${o.time}</div>
+               <div class="k">归属门店</div><div class="v">${o.shop}（${o.merchant}）</div>
+               <div class="k">商品明细</div><div class="v">${o.item}</div>
+               <div class="k">实付金额</div><div class="v tabular">¥${o.amount.toFixed(2)}（${o.payType}）</div>
+               <div class="k">收货信息</div><div class="v">${o.buyer} · ${o.phone}<br/>${o.address}</div>
+               <div class="k">当前状态</div><div class="v">${o.status}</div>
+             </div>
+             ${o.status === '待发货' ? '<label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">顺丰/京东物流单号</label><input id="shipNo" class="input" style="width:100%;" value="SF164829104821"/>' : ''}`,
+            o.status === '待发货'
+              ? `<button class="btn" id="btnCancelD" type="button">取消</button><button class="btn btn-primary" id="btnDoShip" type="button">确认发货并同步买家物流</button>`
+              : `<button class="btn btn-primary" id="btnCloseD" type="button">关闭</button>`
+          );
+          const btnDoShip = document.getElementById('btnDoShip');
+          if (btnDoShip) btnDoShip.addEventListener('click', () => {
+            o.status = '待收货';
+            closeDrawer();
+            renderOrders();
+            showToast(`订单 ${o.id} 已发货，买家端物流轨迹已同步更新`);
+          });
+          const btnCancelD = document.getElementById('btnCancelD');
+          if (btnCancelD) btnCancelD.addEventListener('click', closeDrawer);
+          const btnCloseD = document.getElementById('btnCloseD');
+          if (btnCloseD) btnCloseD.addEventListener('click', closeDrawer);
+        });
+      });
+    }
+
+    function renderFinance() {
+      viewContainer.innerHTML = `
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>多商户结算汇总与斗拱分账明细</h2>
+            <span class="badge badge-teal">资金四分账公式守恒校验：净结算 = 实付 - 退款 - 平台佣金</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>结算批次</th>
+                  <th>入驻商户 / 门店</th>
+                  <th>订单笔数</th>
+                  <th>实付总额</th>
+                  <th>退款扣减</th>
+                  <th>平台佣金</th>
+                  <th>可结算净额</th>
+                  <th>分账通道</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${SETTLEMENTS.map(s => `
+                  <tr>
+                    <td class="tabular"><strong>${s.batch}</strong></td>
+                    <td>${s.merchant}<div class="thumb-sub">${s.shop}</div></td>
+                    <td class="tabular">${s.orders} 笔</td>
+                    <td class="tabular">¥${s.gross.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</td>
+                    <td class="tabular" style="color:var(--tw-danger);">-¥${s.refund.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</td>
+                    <td class="tabular">¥${s.commission.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</td>
+                    <td class="tabular"><strong style="color:var(--tw-teal);">¥${s.net.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</strong></td>
+                    <td>${s.channel}</td>
+                    <td><span class="badge ${s.status.includes('已结算') || s.status.includes('自动') ? 'badge-teal' : 'badge-gold'}">${s.status}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const cfg = PORTAL_MENUS[state.portal];
+      const titleMap = {
+        overview: `${cfg.label} · 经营概况大盘`,
+        goods: `${cfg.label} · 商品管理与审核队列`,
+        orders: `${cfg.label} · 全链路订单履约与售后`,
+        finance: `${cfg.label} · 财务结算与斗拱分账`,
+      };
+      document.getElementById('pageTitle').textContent = titleMap[state.view];
+      document.getElementById('pageSub').textContent = `${cfg.org} · 韬沃科技多商户全渠道采销协同底座（平台 / 商户 / 门店 / PC / H5 实时联动）`;
+      document.querySelectorAll('#viewTabs .view-tab').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
+      renderMenus();
+      if (state.view === 'overview') renderOverview();
+      else if (state.view === 'goods') renderGoods();
+      else if (state.view === 'orders') renderOrders();
+      else renderFinance();
+    }
+
+    document.querySelectorAll('#portalSwitcher .portal-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.portal = btn.dataset.portal;
+        state.activeMod = viewToMod[state.view] || PORTAL_MENUS[state.portal].modules[0].id;
+        renderAll();
+        showToast(`已切换至「${PORTAL_MENUS[state.portal].label}」视角`);
+      });
+    });
+
+    document.querySelectorAll('#viewTabs .view-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        state.activeMod = viewToMod[state.view] || 'dashboard';
+        renderAll();
+      });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

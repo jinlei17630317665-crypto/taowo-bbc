@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PC 买家商城｜韬沃 BBC 多商户商城系统（方案 A · 韬沃蓝境）</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    body {
+      background: var(--tw-canvas);
+      color: var(--tw-ink);
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    /* 顶部商城通栏 */
+    .mall-utility {
+      background: var(--tw-surface-sub);
+      border-bottom: 1px solid var(--tw-line);
+      font-size: var(--text-xs);
+      color: var(--tw-muted);
+    }
+    .mall-utility-inner {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mall-header {
+      background: var(--tw-surface);
+      border-bottom: 1px solid var(--tw-line);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: var(--shadow-xs);
+    }
+    .mall-header-inner {
+      height: 74px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 24px;
+    }
+    .mall-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .mall-brand img {
+      height: 28px;
+      width: auto;
+    }
+    .mall-brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tw-primary);
+      background: var(--tw-primary-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .mall-search {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--tw-primary);
+      border-radius: var(--radius-pill);
+      background: var(--tw-surface);
+      overflow: hidden;
+      height: 42px;
+    }
+    .mall-search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 0 16px;
+      font-size: var(--text-sm);
+      background: transparent;
+      min-width: 0;
+    }
+    .mall-search button {
+      height: 100%;
+      padding: 0 22px;
+      border: none;
+      background: var(--tw-primary);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mall-search button:hover { background: var(--tw-primary-hover); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--tw-primary-soft);
+      border: 1px solid #bfd9fa;
+      color: var(--tw-primary-hover);
+      font-weight: 600;
+      font-size: var(--text-sm);
+      cursor: pointer;
+    }
+    .cart-badge {
+      background: var(--tw-primary);
+      color: #ffffff;
+      font-size: 11px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 首屏经典高转化三栏 */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) 268px;
+      gap: 16px;
+      margin: 18px 0 22px;
+    }
+    .cat-panel {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cat-panel-head {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--tw-muted);
+      padding: 2px 8px 8px;
+      border-bottom: 1px solid var(--tw-line-subtle);
+      margin-bottom: 2px;
+    }
+    .cat-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all var(--dur-fast);
+    }
+    .cat-btn:hover {
+      background: var(--tw-canvas);
+      border-color: var(--tw-line);
+    }
+    .cat-btn.active {
+      background: var(--tw-primary-soft);
+      border-color: #b7d6f9;
+    }
+    .cat-btn strong {
+      font-size: var(--text-sm);
+      color: var(--tw-ink-strong);
+      display: flex;
+      justify-content: space-between;
+    }
+    .cat-btn.active strong { color: var(--tw-primary-hover); }
+    .cat-btn span {
+      font-size: 11px;
+      color: var(--tw-subtle);
+    }
+
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--tw-line);
+      min-height: 364px;
+      background: #e9f2fe;
+      display: flex;
+      align-items: center;
+    }
+    .hero-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(92deg, rgba(242, 247, 255, 0.96) 0%, rgba(242, 247, 255, 0.88) 46%, rgba(242, 247, 255, 0.12) 78%, rgba(242, 247, 255, 0) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 34px 36px;
+      max-width: 470px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--tw-surface);
+      border: 1px solid #c9dff7;
+      color: var(--tw-primary);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero-content h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.25;
+      color: var(--tw-ink-strong);
+      letter-spacing: -0.02em;
+    }
+    .hero-content p {
+      margin: 0 0 20px;
+      color: var(--tw-ink-secondary);
+      font-size: var(--text-sm);
+    }
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 右侧 SVIP 权益与领券卡 */
+    .member-panel {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .svip-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #16324f 0%, #0a4e8a 100%);
+      color: #ffffff;
+    }
+    .svip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .svip-tag {
+      background: var(--tw-gold);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+    .svip-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 11px;
+      text-align: center;
+    }
+    .svip-stats strong {
+      display: block;
+      font-size: 15px;
+      color: #ffffff;
+    }
+    .coupon-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .coupon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--tw-gold-soft);
+      border: 1px dashed var(--tw-gold-border);
+      font-size: var(--text-xs);
+    }
+    .coupon-row strong {
+      color: var(--tw-gold-text);
+      font-size: 15px;
+    }
+
+    /* 严选旗舰店铺带 */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--tw-ink-strong);
+    }
+    .section-head p {
+      margin: 2px 0 0;
+      font-size: var(--text-xs);
+      color: var(--tw-muted);
+    }
+    .shop-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .shop-card {
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all var(--dur-fast);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .shop-card:hover,
+    .shop-card.active {
+      border-color: var(--tw-primary);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .shop-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .shop-card h3 {
+      margin: 0;
+      font-size: var(--text-md);
+      color: var(--tw-ink-strong);
+    }
+    .shop-meta {
+      font-size: var(--text-xs);
+      color: var(--tw-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* 商品筛选条与 4 列商品网格 */
+    .catalog-toolbar {
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .sku-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--dur-base) var(--ease-ui), box-shadow var(--dur-base) var(--ease-ui), border-color var(--dur-fast);
+    }
+    .sku-card:hover {
+      transform: translateY(-3px);
+      border-color: #a9ccf5;
+      box-shadow: var(--shadow-md);
+    }
+    .sku-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--tw-surface-sub);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .sku-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 320ms var(--ease-ui);
+    }
+    .sku-card:hover .sku-media img { transform: scale(1.04); }
+    .sku-tag {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--tw-primary-hover);
+      border: 1px solid #cfe2f8;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .sku-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .sku-shop {
+      font-size: 11px;
+      color: var(--tw-teal);
+      font-weight: 600;
+    }
+    .sku-title {
+      margin: 0;
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--tw-ink-strong);
+      line-height: 1.4;
+      min-height: 40px;
+      cursor: pointer;
+    }
+    .sku-promo {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      color: var(--tw-gold-text);
+      background: var(--tw-gold-soft);
+      border: 1px solid var(--tw-gold-border);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+    .sku-price-row {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sku-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--tw-primary);
+    }
+    .sku-vip {
+      font-size: 11px;
+      color: var(--tw-gold-text);
+      margin-left: 4px;
+    }
+    .sku-sales {
+      font-size: 11px;
+      color: var(--tw-subtle);
+    }
+    .sku-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    /* 页脚 */
+    .mall-footer {
+      background: var(--tw-surface);
+      border-top: 1px solid var(--tw-line);
+      padding: 28px 0;
+      font-size: var(--text-xs);
+      color: var(--tw-muted);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+    .spec-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--tw-line-strong);
+      background: var(--tw-surface);
+      font-size: var(--text-xs);
+      cursor: pointer;
+    }
+    .spec-pill.active {
+      border-color: var(--tw-primary);
+      background: var(--tw-primary-soft);
+      color: var(--tw-primary-hover);
+      font-weight: 600;
+    }
+    .cart-group {
+      border: 1px solid var(--tw-line);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+      background: var(--tw-surface-sub);
+    }
+    .cart-group-head {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--tw-primary-hover);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cart-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid var(--tw-line-subtle);
+      font-size: var(--text-sm);
+    }
+
+    @media (max-width: 1180px) {
+      .hero-grid { grid-template-columns: 200px minmax(0, 1fr) 244px; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .shop-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="benchmark-nav">
+    <div><strong>方案 A · 韬沃蓝境</strong>（PC 端买家商城前台 · 24 真实多品类 SKU + 多店铺拆单体验）</div>
+    <div class="benchmark-nav-links">
+      <a href="login.html">① 三端登录门户</a>
+      <a href="admin.html">② 三端管理后台</a>
+      <a href="store-pc.html" class="active">③ PC 买家商城</a>
+      <a href="store-h5.html">④ 移动端 H5 商城</a>
+    </div>
+  </nav>
+
+  <div class="mall-utility">
+    <div class="container mall-utility-inner">
+      <div>欢迎来到韬沃严选 BBC 多商户商城 · 平台直营 + 品牌官方旗舰店联合履约</div>
+      <div>SVIP 会员：林嘉诚 ｜ 积分 2,860 ｜ 服务热线 400-616-2108</div>
+    </div>
+  </div>
+
+  <header class="mall-header">
+    <div class="container mall-header-inner">
+      <div class="mall-brand">
+        <img src="assets/taowo_logo.png" alt="韬沃科技" />
+        <span class="mall-brand-tag">BBC 商城</span>
+      </div>
+      <div class="mall-search">
+        <input id="searchInput" type="text" placeholder="搜索降噪耳机、手冲咖啡壶、植萃精华、精品坚果或门店名..." />
+        <button id="searchBtn" type="button">搜索商品</button>
+      </div>
+      <div class="header-actions">
+        <a href="admin.html" class="btn">管理后台</a>
+        <button class="cart-pill" id="openCartBtn" type="button">
+          <span>购物车 / 拆单结算</span>
+          <span class="cart-badge tabular" id="cartCount">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-grid">
+      <aside class="card cat-panel" id="catList">
+        <div class="cat-panel-head">全品类导航</div>
+        <button class="cat-btn active" data-cat="全部" type="button"><strong>全部分类 <span>24</span></strong><span>数码 · 家居 · 个护 · 食品</span></button>
+        <button class="cat-btn" data-cat="数码3C" type="button"><strong>数码3C <span>6</span></strong><span>降噪耳机 / 氮化镓 / 外设</span></button>
+        <button class="cat-btn" data-cat="品质家居" type="button"><strong>品质家居 <span>6</span></strong><span>陶瓷手冲 / 四件套 / 香薰</span></button>
+        <button class="cat-btn" data-cat="植萃个护" type="button"><strong>植萃个护 <span>6</span></strong><span>修护精华 / 洁面 / 洗护</span></button>
+        <button class="cat-btn" data-cat="臻选食品" type="button"><strong>臻选食品 <span>6</span></strong><span>冷萃咖啡 / 岩茶 / 坚果</span></button>
+      </aside>
+
+      <div class="hero-banner">
+        <img src="assets/hero_retail.png" alt="韬沃严选全品类品质生活" />
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <div class="hero-eyebrow">韬沃 BBC 冬季品牌联名盛典</div>
+          <h1>自营严选与品牌旗舰店，一站式跨店满减</h1>
+          <p>平台统一质量核验与斗拱担保交易，支持跨店铺自动拆单结算、电子发票直开与连锁门店就近自提。</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" id="scrollGoodsBtn" type="button">立即逛严选好物</button>
+            <button class="btn btn-lg" id="claimAllBtn" type="button">一键领取 145 元券包</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card member-panel">
+        <div class="svip-box">
+          <div class="svip-top">
+            <strong>林嘉诚</strong>
+            <span class="svip-tag">SVIP 尊享</span>
+          </div>
+          <div style="font-size:12px;opacity:0.86;">全站自营与品牌店专享 92 折起 + 运费全免</div>
+          <div class="svip-stats tabular">
+            <div><strong>2,860</strong>可用积分</div>
+            <div><strong id="couponOwned">3</strong>优惠券</div>
+            <div><strong>2</strong>待收货</div>
+          </div>
+        </div>
+
+        <div class="coupon-mini" id="couponMini"></div>
+      </aside>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>入驻品牌旗舰店与平台自营馆</h2>
+          <p>点击任意店铺即可一键筛选店内全部在售商品，演示多商户多门店协同体系</p>
+        </div>
+        <button class="btn btn-sm" id="resetShopBtn" type="button">查看全部店铺</button>
+      </div>
+      <div class="shop-strip" id="shopStrip"></div>
+    </section>
+
+    <section id="goodsSection">
+      <div class="card catalog-toolbar">
+        <div class="toolbar-pills" id="sortPills">
+          <button class="btn btn-sm btn-primary" data-sort="default" type="button">综合推荐</button>
+          <button class="btn btn-sm" data-sort="sales" type="button">销量优先</button>
+          <button class="btn btn-sm" data-sort="priceAsc" type="button">价格从低到高</button>
+          <button class="btn btn-sm" data-sort="priceDesc" type="button">价格从高到低</button>
+        </div>
+        <div style="font-size:13px;color:var(--tw-muted);" id="resultInfo">共 21 款在售商品</div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <footer class="mall-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="assets/taowo_logo.png" alt="韬沃科技" style="height:22px;" />
+        <span>韬沃 BBC 多商户商城系统 · 平台自营与认证商户联合保障</span>
+      </div>
+      <div>© 2026 韬沃科技 · 400-616-2108 · 上海市徐汇区桂平路555号</div>
+    </div>
+  </footer>
+
+  <div class="drawer-mask" id="drawerMask">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <strong id="drawerTitle">商品详情</strong>
+        <button class="btn btn-sm" id="closeDrawer" type="button">关闭</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { PRODUCTS, SHOPS, COUPONS } from './data.mjs';
+
+    // 默认综合推荐按四大类目交错排布，首屏 4 列同时呈现数码/家居/个护/食品四类摄影
+    const catsOrder = ['数码3C', '品质家居', '植萃个护', '臻选食品'];
+    const rawOnSale = PRODUCTS.filter(p => p.status !== '待平台审核');
+    const byCat = Object.fromEntries(catsOrder.map(c => [c, rawOnSale.filter(p => p.cat === c)]));
+    const onSale = [];
+    for (let i = 0; i < 6; i++) {
+      for (const c of catsOrder) {
+        if (byCat[c][i]) onSale.push(byCat[c][i]);
+      }
+    }
+    const state = {
+      cat: '全部',
+      shopId: '',
+      keyword: '',
+      sort: 'default',
+      claimed: new Set(),
+      cart: [
+        { id: 'TW-1001', spec: '钛银灰', qty: 1 },
+        { id: 'TW-2001', spec: '月白釉 600ml', qty: 1 },
+      ],
+    };
+
+    const toastEl = document.getElementById('toast');
+    const drawerMask = document.getElementById('drawerMask');
+    const drawerTitle = document.getElementById('drawerTitle');
+    const drawerBody = document.getElementById('drawerBody');
+    const drawerFoot = document.getElementById('drawerFoot');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+    function openDrawer(t, b, f) {
+      drawerTitle.textContent = t;
+      drawerBody.innerHTML = b;
+      drawerFoot.innerHTML = f;
+      drawerMask.classList.add('open');
+    }
+    function closeDrawer() { drawerMask.classList.remove('open'); }
+    document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+    drawerMask.addEventListener('click', (e) => { if (e.target === drawerMask) closeDrawer(); });
+
+    function updateCartBadge() {
+      document.getElementById('cartCount').textContent = state.cart.reduce((s, c) => s + c.qty, 0);
+    }
+
+    function renderCoupons() {
+      document.getElementById('couponMini').innerHTML = COUPONS.map(c => {
+        const done = state.claimed.has(c.id);
+        return `
+          <div class="coupon-row">
+            <div>
+              <strong class="tabular">¥${c.discount}</strong> <span style="color:var(--tw-muted);">满${c.min}可用</span>
+              <div style="font-size:11px;color:var(--tw-subtle);">${c.title} · ${c.scope}</div>
+            </div>
+            <button class="btn btn-sm ${done ? '' : 'btn-primary'}" data-claim="${c.id}" type="button">${done ? '已领' : '领取'}</button>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('couponOwned').textContent = 3 + state.claimed.size;
+      document.querySelectorAll('[data-claim]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.claimed.add(btn.dataset.claim);
+          renderCoupons();
+          showToast('优惠券已领取至您的 SVIP 券包');
+        });
+      });
+    }
+
+    function renderShops() {
+      document.getElementById('shopStrip').innerHTML = SHOPS.map(s => `
+        <div class="card shop-card ${state.shopId === s.id ? 'active' : ''}" data-shop="${s.id}">
+          <div class="shop-card-top">
+            <h3>${s.name}</h3>
+            <span class="badge ${s.type === '平台自营' ? 'badge-blue' : 'badge-teal'}">${s.type}</span>
+          </div>
+          <div style="font-size:12px;color:var(--tw-subtle);">商户主体：${s.merchant}</div>
+          <div class="shop-meta">
+            <span>评分 ${s.rating} · 粉丝 ${s.fans}</span>
+            <span>${s.city}仓直发</span>
+          </div>
+        </div>
+      `).join('');
+      document.querySelectorAll('[data-shop]').forEach(card => {
+        card.addEventListener('click', () => {
+          state.shopId = state.shopId === card.dataset.shop ? '' : card.dataset.shop;
+          renderShops();
+          renderProducts();
+        });
+      });
+    }
+
+    function openDetail(item) {
+      let chosenSpec = item.specs[0];
+      const paint = () => {
+        openDrawer(
+          item.title,
+          `<img src="${item.img}" alt="${item.title}" style="width:100%;height:210px;object-fit:cover;border-radius:12px;border:1px solid var(--tw-line);margin-bottom:14px;"/>
+           <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px;">
+             <span class="tabular" style="font-size:26px;font-weight:700;color:var(--tw-primary);">¥${item.price}</span>
+             <span class="badge badge-gold">SVIP ¥${item.vipPrice}</span>
+             <span style="font-size:12px;color:var(--tw-subtle);text-decoration:line-through;">¥${item.marketPrice}</span>
+           </div>
+           <div style="font-size:12px;color:var(--tw-muted);margin-bottom:12px;">发货门店：${item.shop} ｜ 促销：${item.promo} ｜ 库存 ${item.stock} 件</div>
+           <div style="font-size:13px;font-weight:600;color:var(--tw-ink-strong);">选择规格</div>
+           <div class="spec-pills">
+             ${item.specs.map(sp => `<button class="spec-pill ${sp === chosenSpec ? 'active' : ''}" data-sp="${sp}" type="button">${sp}</button>`).join('')}
+           </div>
+           <div class="card" style="padding:12px;background:var(--tw-surface-sub);font-size:12px;color:var(--tw-ink-secondary);">
+             平台保障：7天无理由退货 · 正品溯源 · 支持电子增值税发票 · 下单实时联动商家/门店端履约
+           </div>`,
+          `<button class="btn" id="btnAddCart" type="button">加入购物车</button>
+           <button class="btn btn-primary" id="btnBuyNow" type="button">立即购买（自动拆单）</button>`
+        );
+        drawerBody.querySelectorAll('[data-sp]').forEach(b => {
+          b.addEventListener('click', () => { chosenSpec = b.dataset.sp; paint(); });
+        });
+        document.getElementById('btnAddCart').addEventListener('click', () => {
+          const hit = state.cart.find(c => c.id === item.id && c.spec === chosenSpec);
+          if (hit) hit.qty += 1;
+          else state.cart.push({ id: item.id, spec: chosenSpec, qty: 1 });
+          updateCartBadge();
+          closeDrawer();
+          showToast(`已加入购物车：${item.title}（${chosenSpec}）`);
+        });
+        document.getElementById('btnBuyNow').addEventListener('click', () => {
+          const hit = state.cart.find(c => c.id === item.id && c.spec === chosenSpec);
+          if (!hit) state.cart.push({ id: item.id, spec: chosenSpec, qty: 1 });
+          updateCartBadge();
+          openCartDrawer();
+        });
+      };
+      paint();
+    }
+
+    function openCartDrawer() {
+      const grouped = {};
+      let total = 0;
+      for (const c of state.cart) {
+        const p = PRODUCTS.find(x => x.id === c.id);
+        if (!p) continue;
+        if (!grouped[p.shop]) grouped[p.shop] = [];
+        grouped[p.shop].push({ ...c, p });
+        total += p.vipPrice * c.qty;
+      }
+      const shopCount = Object.keys(grouped).length;
+      const discount = total >= 600 ? 80 : (total >= 300 ? 40 : 0);
+      const pay = Math.max(0, total - discount);
+      openDrawer(
+        `购物车与多店铺拆单结算（${shopCount} 家门店）`,
+        Object.entries(grouped).map(([shop, lines]) => `
+          <div class="cart-group">
+            <div class="cart-group-head"><span>${shop}</span><span>独立拆单履约</span></div>
+            ${lines.map(l => `
+              <div class="cart-line">
+                <div>
+                  <div style="font-weight:600;color:var(--tw-ink-strong);">${l.p.title}</div>
+                  <div style="font-size:11px;color:var(--tw-subtle);">规格：${l.spec} × ${l.qty}</div>
+                </div>
+                <strong class="tabular" style="color:var(--tw-primary);">¥${(l.p.vipPrice * l.qty).toFixed(2)}</strong>
+              </div>
+            `).join('')}
+          </div>
+        `).join('') + `
+          <div class="card" style="padding:14px;background:var(--tw-primary-tint);border-color:#c6def8;font-size:13px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span>SVIP 会员价小计</span><span class="tabular">¥${total.toFixed(2)}</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;color:var(--tw-teal);"><span>跨店优惠券自动抵扣</span><span class="tabular">-¥${discount.toFixed(2)}</span></div>
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;color:var(--tw-ink-strong);border-top:1px solid var(--tw-line);padding-top:8px;">
+              <span>应付总额（将拆为 ${shopCount} 笔子单）</span><span class="tabular" style="color:var(--tw-primary);">¥${pay.toFixed(2)}</span>
+            </div>
+          </div>
+        `,
+        `<button class="btn" id="btnCloseCart" type="button">继续逛逛</button>
+         <button class="btn btn-primary" id="btnCheckout" type="button">确认提交并模拟支付 ¥${pay.toFixed(2)}</button>`
+      );
+      document.getElementById('btnCloseCart').addEventListener('click', closeDrawer);
+      document.getElementById('btnCheckout').addEventListener('click', () => {
+        closeDrawer();
+        showToast(`支付成功！已按 ${shopCount} 家门店自动拆单并推送至各门店与平台管理端`);
+      });
+    }
+
+    function renderProducts() {
+      let list = onSale.filter(p => {
+        if (state.cat !== '全部' && p.cat !== state.cat) return false;
+        if (state.shopId && p.shopId !== state.shopId) return false;
+        if (state.keyword) {
+          const k = state.keyword.toLowerCase();
+          if (!(p.title + p.shop + p.brand + p.cat).toLowerCase().includes(k)) return false;
+        }
+        return true;
+      });
+      if (state.sort === 'sales') list = [...list].sort((a, b) => b.sales - a.sales);
+      if (state.sort === 'priceAsc') list = [...list].sort((a, b) => a.price - b.price);
+      if (state.sort === 'priceDesc') list = [...list].sort((a, b) => b.price - a.price);
+
+      document.getElementById('resultInfo').textContent = `共 ${list.length} 款在售商品${state.shopId ? '（已按门店筛选）' : ''}`;
+      document.getElementById('productGrid').innerHTML = list.map(p => `
+        <article class="card sku-card">
+          <div class="sku-media" data-detail="${p.id}">
+            <img src="${p.img}" alt="${p.title}" />
+            <span class="sku-tag">${p.tag}</span>
+          </div>
+          <div class="sku-body">
+            <div class="sku-shop">${p.shop}</div>
+            <h3 class="sku-title" data-detail="${p.id}">${p.title}</h3>
+            <span class="sku-promo">${p.promo}</span>
+            <div class="sku-price-row">
+              <div><span class="sku-price tabular">¥${p.price}</span><span class="sku-vip tabular">SVIP ¥${p.vipPrice}</span></div>
+              <span class="sku-sales tabular">已售 ${p.sales}</span>
+            </div>
+            <div class="sku-actions">
+              <button class="btn btn-sm" data-detail="${p.id}" type="button">选规格</button>
+              <button class="btn btn-sm btn-primary" data-quick="${p.id}" type="button">加购物车</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-detail]').forEach(el => {
+        el.addEventListener('click', () => {
+          const item = PRODUCTS.find(x => x.id === el.dataset.detail);
+          if (item) openDetail(item);
+        });
+      });
+      document.querySelectorAll('[data-quick]').forEach(el => {
+        el.addEventListener('click', () => {
+          const item = PRODUCTS.find(x => x.id === el.dataset.quick);
+          if (!item) return;
+          const hit = state.cart.find(c => c.id === item.id);
+          if (hit) hit.qty += 1;
+          else state.cart.push({ id: item.id, spec: item.specs[0], qty: 1 });
+          updateCartBadge();
+          showToast(`已加购：${item.title}`);
+        });
+      });
+    }
+
+    document.querySelectorAll('#catList .cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.cat = btn.dataset.cat;
+        document.querySelectorAll('#catList .cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderProducts();
+      });
+    });
+    document.querySelectorAll('#sortPills button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.sort = btn.dataset.sort;
+        document.querySelectorAll('#sortPills button').forEach(b => b.classList.toggle('btn-primary', b === btn));
+        renderProducts();
+      });
+    });
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      state.keyword = document.getElementById('searchInput').value.trim();
+      renderProducts();
+    });
+    document.getElementById('resetShopBtn').addEventListener('click', () => {
+      state.shopId = '';
+      renderShops();
+      renderProducts();
+    });
+    document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+    document.getElementById('scrollGoodsBtn').addEventListener('click', () => {
+      document.getElementById('goodsSection').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('claimAllBtn').addEventListener('click', () => {
+      COUPONS.forEach(c => state.claimed.add(c.id));
+      renderCoupons();
+      showToast('已一键领取 145 元跨店组合券包！');
+    });
+
+    renderCoupons();
+    renderShops();
+    renderProducts();
+    updateCartBadge();
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+@font-face{font-family:Taowo Sans;src:url(assets/taowo-sans.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Taowo Serif;src:url(assets/taowo-serif.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root {
+  --navy:#0e243c;--navy-2:#132e4d;--navy-3:#204266;--brand:#0874c9;--brand-hover:#065ca4;--brand-soft:#e8f2ff;
+  --paper:#faf7f0;--sand:#eee8de;--warm-line:#e1dacd;--work:#f7f9fb;--white:#fff;
+  --ink:#222b36;--muted:#586574;--subtle:#6a7787;--line:#dce5f0;--wash:#eef2f6;--soft-ink:#c5d6e7;
+  --teal:#176d63;--teal-soft:#edf6f3;--gold:#af8545;--gold-ink:#845b20;--gold-soft:#fbf5e9;
+  --red:#b42318;--red-soft:#fef2f2;--orange:#965819;--warning-soft:#fcf3e3;--overlay:rgb(14 36 60 / .52);
+  --font:"Taowo Sans","Microsoft YaHei",sans-serif;--display:"Taowo Serif",SimSun,serif;
+  --xs:.75rem;--sm:.8125rem;--body:.9375rem;--lead:1.125rem;--title:1.625rem;--display-size:2.375rem;
+  --leading:1.6;--leading-heading:1.5;--leading-display:1.24;
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-7:28px;--s-8:32px;
+  --s-9:36px;--s-10:40px;--s-11:44px;--s-12:48px;--s-13:52px;--s-14:56px;--s-15:60px;--s-16:64px;
+  --r-sm:6px;--r-md:10px;--r-lg:18px;--control:44px;--frame:1280px;--gutter:clamp(16px,4.17vw,64px);
+  --shadow-sm:0 2px 8px rgb(17 45 75 / .07);--shadow-md:0 16px 42px rgb(17 45 75 / .13);--speed:160ms;
+}
+

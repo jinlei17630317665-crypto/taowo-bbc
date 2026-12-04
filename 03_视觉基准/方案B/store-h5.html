@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="韬沃移动商城，选购数码、家居、个护和食品。">
+<title>移动商城 · 韬沃 BBC 多商户商城系统</title>
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="buyer.css"><link rel="stylesheet" href="store-h5.css">
+<script type="module" src="buyer.mjs"></script>
+</head><body class="h5-body">
+<main class="h5-app" data-buyer data-channel="h5">
+  <header class="h5-head" id="top">
+    <div class="h5-head-row">
+      <a class="h5-brand" href="#top"><span class="brand-plate"><img src="assets/logo.png" alt="韬沃科技" width="106" height="25"></span><strong>移动商城</strong></a>
+      <details class="h5-switch">
+        <summary aria-label="切换工作台">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </summary>
+        <nav aria-label="切换端口"><a href="store-pc.html">PC 买家商城</a><a href="admin.html?role=platform">平台端</a><a href="admin.html?role=merchant">商家管理端</a><a href="admin.html?role=shop">入驻门店端</a><a href="login.html">管理端登录</a></nav>
+      </details>
+    </div>
+    <form class="h5-search" data-buyer-search role="search">
+      <label class="sr-only" for="h5-query">搜索商品</label>
+      <input id="h5-query" name="query" type="search" placeholder="搜索商品、品牌或店铺">
+      <button type="submit" aria-label="搜索"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></button>
+    </form>
+  </header>
+  <section class="h5-story" aria-labelledby="h5-title">
+    <img src="assets/retail-hero.webp" alt="日光下的台灯、靛蓝耳机和浅木桌" width="1200" height="800" fetchpriority="high">
+    <div class="h5-story-copy"><h1 id="h5-title" data-buyer-cms-title>把日常过好</h1><p data-buyer-cms-announcement>从一盏灯开始，慢慢挑选。</p><a href="#h5-catalog">探索精选 <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <nav class="h5-utilities" aria-label="商城快捷入口">
+    <a href="#h5-catalog"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>分类</a>
+    <button type="button" data-buyer-action="shops"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>附近门店</button>
+    <button type="button" data-buyer-action="coupons"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v4a2 2 0 1 0 0 4v4H3v-4a2 2 0 1 0 0-4Z"/><path d="M14 8v1m0 2v1m0 2v1"/></svg></span>领券中心</button>
+    <button type="button" data-buyer-action="orders"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2ZM9 8h6m-6 4h6"/></svg></span>我的订单</button>
+  </nav>
+  <section class="h5-membership">
+    <span class="h5-member-medal" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m3 8 4-4h10l4 4-9 12ZM3 8h18M9 4l3 16 3-16"/></svg></span>
+    <div><h2>韬沃会员权益</h2><p>购物领券，查积分与订单</p></div>
+    <button type="button" data-buyer-action="account" aria-label="查看会员权益">查看 <span aria-hidden="true">›</span></button>
+  </section>
+  <section class="h5-deals" id="h5-deals">
+    <div class="h5-section-head"><div><h2>限时特惠</h2><p class="h5-sale-remaining" data-buyer-sale-end></p></div><button type="button" data-buyer-action="coupons">查看优惠 <span aria-hidden="true">↗</span></button></div>
+    <div class="h5-deals-items" data-buyer-featured></div>
+  </section>
+  <section class="h5-catalog" id="h5-catalog">
+    <div class="h5-section-head"><h2>分类选购</h2><output data-buyer-count aria-live="polite"></output></div>
+    <div class="h5-categories" data-buyer-categories></div>
+    <details class="h5-filters"><summary>筛选与排序</summary>
+      <div data-buyer-brands></div>
+      <label>价格 <select data-buyer-price><option value="any">全部价格</option><option value="under50">¥50 以下</option><option value="50to100">¥50–¥100</option><option value="over100">¥100 以上</option></select></label>
+      <label>排序 <select data-buyer-sort><option value="default">综合排序</option><option value="price-asc">价格从低到高</option><option value="price-desc">价格从高到低</option></select></label>
+      <button class="btn" type="button" data-buyer-action="clear">清除筛选</button>
+    </details>
+    <div data-buyer-products data-limit="6" class="h5-products"></div>
+  </section>
+  <section class="h5-shops" id="h5-shops">
+    <div class="h5-section-head"><h2>精选门店</h2><button type="button" data-buyer-action="shops">附近门店 <span aria-hidden="true">↗</span></button></div>
+    <div data-buyer-shops data-limit="4"></div>
+  </section>
+  <footer class="h5-footer"><span>韬沃 BBC 多商户商城系统</span><a href="store-pc.html">访问 PC 商城 ↗</a></footer>
+  <nav class="h5-bottom" aria-label="买家导航">
+    <a href="#top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7m-3-2v11H6V9m4 11v-5h4v5"/></svg><span>首页</span></a>
+    <a href="#h5-catalog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>分类</span></a>
+    <button type="button" data-buyer-action="cart"><span class="h5-basket"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10H18l2-7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg><span data-buyer-cart-count></span></span><span>购物车</span></button>
+    <button type="button" data-buyer-action="account"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg><span>我的</span></button>
+  </nav>
+</main>
+</body></html>
+

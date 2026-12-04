@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>韬沃 BBC 多商户商城系统｜视觉基准双方案对比预览（方案 A vs 方案 B）</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; background: #0f2136; color: #eef5fc; overflow: hidden; }
+    .toolbar {
+      height: 54px;
+      padding: 0 18px;
+      background: #132840;
+      border-bottom: 1px solid #244365;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; white-space: nowrap; }
+    .brand span { font-size: 11px; font-weight: 600; background: #0874c9; color: #ffffff; padding: 2px 8px; border-radius: 999px; }
+    .group { display: flex; align-items: center; gap: 6px; background: #0d1d30; padding: 4px; border-radius: 999px; border: 1px solid #223d5c; }
+    .btn {
+      border: none;
+      background: transparent;
+      color: #b7cee6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+    .btn.active { background: #0874c9; color: #ffffff; }
+    .stage {
+      height: calc(100vh - 54px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px;
+      padding: 6px;
+      background: #0c1b2c;
+    }
+    .stage.only-a { grid-template-columns: minmax(0, 1fr); }
+    .stage.only-a .pane-b { display: none; }
+    .stage.only-b { grid-template-columns: minmax(0, 1fr); }
+    .stage.only-b .pane-a { display: none; }
+    .pane {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #28486b;
+      min-width: 0;
+    }
+    .pane-head {
+      height: 36px;
+      padding: 0 14px;
+      background: #17304d;
+      color: #e2effb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .pane-head a { color: #8bc6fb; text-decoration: none; font-size: 11px; }
+    .pane iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">韬沃 BBC 多商户商城系统 <span>视觉基准对比</span></div>
+
+    <div class="group" id="pageGroup">
+      <button class="btn active" data-page="admin.html" type="button">三端管理后台</button>
+      <button class="btn" data-page="login.html" type="button">三端登录门户</button>
+      <button class="btn" data-page="store-pc.html" type="button">PC 买家商城</button>
+      <button class="btn" data-page="store-h5.html" type="button">移动端 H5 商城</button>
+    </div>
+
+    <div class="group" id="modeGroup">
+      <button class="btn active" data-mode="split" type="button">分屏对比 A ║ B</button>
+      <button class="btn" data-mode="only-a" type="button">全屏 方案 A</button>
+      <button class="btn" data-mode="only-b" type="button">全屏 方案 B</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="pane pane-a">
+      <div class="pane-head">
+        <strong>方案 A · 韬沃蓝境（明亮云台 SaaS + 通透精品商城）</strong>
+        <a id="linkA" href="/a/admin.html" target="_blank">新窗口全屏打开 ↗</a>
+      </div>
+      <iframe id="frameA" src="/a/admin.html" title="方案 A"></iframe>
+    </section>
+
+    <section class="pane pane-b">
+      <div class="pane-head">
+        <strong>方案 B · 韬沃深海（深海蓝靛指挥台 + 轻奢杂志零售）</strong>
+        <a id="linkB" href="/b/admin.html" target="_blank">新窗口全屏打开 ↗</a>
+      </div>
+      <iframe id="frameB" src="/b/admin.html" title="方案 B"></iframe>
+    </section>
+  </main>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const frameA = document.getElementById('frameA');
+    const frameB = document.getElementById('frameB');
+    const linkA = document.getElementById('linkA');
+    const linkB = document.getElementById('linkB');
+
+    document.querySelectorAll('#pageGroup .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.page;
+        document.querySelectorAll('#pageGroup .btn').forEach(b => b.classList.toggle('active', b === btn));
+        frameA.src = '/a/' + p;
+        frameB.src = '/b/' + p;
+        linkA.href = '/a/' + p;
+        linkB.href = '/b/' + p;
+      });
+    });
+
+    document.querySelectorAll('#modeGroup .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = btn.dataset.mode;
+        document.querySelectorAll('#modeGroup .btn').forEach(b => b.classList.toggle('active', b === btn));
+        stage.className = m === 'split' ? 'stage' : 'stage ' + m;
+      });
+    });
+  </script>
+</body>
+</html>

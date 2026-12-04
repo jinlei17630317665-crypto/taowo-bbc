@@ -1,0 +1,190 @@
+{
+  "loginType": "merchant",
+  "menus": [
+    {
+      "alias_name": "merchant",
+      "children": [],
+      "icon": "tachometer-alt",
+      "name": "概况",
+      "url": "/merchant"
+    },
+    {
+      "alias_name": "order",
+      "children": [
+        {
+          "alias_name": "tradenormalorders",
+          "children": [],
+          "name": "实物订单",
+          "url": "/merchant/order/tradenormalorders"
+        },
+        {
+          "alias_name": "aftersaleslist",
+          "children": [],
+          "name": "售后列表",
+          "url": "/merchant/order/aftersaleslist"
+        },
+        {
+          "alias_name": "tradepayment",
+          "children": [],
+          "name": "交易单",
+          "url": "/merchant/order/tradepayment"
+        },
+        {
+          "alias_name": "aftersalesrefundlist",
+          "children": [],
+          "name": "退款单",
+          "url": "/merchant/order/aftersalesrefundlist"
+        },
+        {
+          "alias_name": "Refunderrorlogs",
+          "children": [],
+          "name": "退款失败日志",
+          "url": "/merchant/order/Refunderrorlogs"
+        }
+      ],
+      "icon": "clipboard-list",
+      "name": "交易",
+      "url": "/merchant/order"
+    },
+    {
+      "alias_name": "sellers",
+      "children": [
+        {
+          "alias_name": "merchantinfo",
+          "children": [],
+          "name": "商家信息",
+          "url": "/merchant/sellers/merchantinfo"
+        },
+        {
+          "alias_name": "marketingdistributor",
+          "children": [],
+          "name": "店铺列表",
+          "url": "/merchant/sellers/marketingdistributor"
+        },
+        {
+          "alias_name": "distributoraftersalesaddress",
+          "children": [],
+          "name": "售后地址",
+          "url": "/merchant/sellers/distributoraftersalesaddress"
+        }
+      ],
+      "icon": "store-alt",
+      "name": "商家",
+      "url": "/merchant/sellers"
+    },
+    {
+      "alias_name": "companydata",
+      "children": [
+        {
+          "alias_name": "orderstatistics",
+          "children": [],
+          "name": "交易统计",
+          "url": "/merchant/companydata/orderstatistics"
+        },
+        {
+          "alias_name": "distributordata",
+          "children": [],
+          "name": "店铺统计",
+          "url": "/merchant/companydata/distributordata"
+        },
+        {
+          "alias_name": "goodsstatistics",
+          "children": [],
+          "name": "商品统计",
+          "url": "/merchant/companydata/goodsstatistics"
+        },
+        {
+          "alias_name": "settlement",
+          "children": [
+            {
+              "alias_name": "summary",
+              "name": "结算汇总",
+              "url": "/merchant/companydata/financial/settlement/summary"
+            }
+          ],
+          "name": "结算",
+          "url": "/merchant/companydata/financial/settlement"
+        },
+        {
+          "alias_name": "merchant_companydata_deliverystaffstatistics",
+          "children": [],
+          "name": "配送员业绩",
+          "url": "/merchant/companydata/deliverystaffstatistics"
+        }
+      ],
+      "icon": "chart-bar",
+      "name": "统计",
+      "url": "/merchant/companydata"
+    },
+    {
+      "alias_name": "setting",
+      "children": [
+        {
+          "alias_name": "Merchantstaff",
+          "children": [],
+          "name": "店铺管理员",
+          "url": "/merchant/setting/Merchantstaff"
+        },
+        {
+          "alias_name": "merchant_setting_staff_selfdeliverystaff",
+          "children": [],
+          "name": "配送员",
+          "url": "/merchant/setting/staff/selfdeliverystaff"
+        },
+        {
+          "alias_name": "account",
+          "children": [],
+          "name": "账号管理",
+          "url": "/merchant/setting/account"
+        },
+        {
+          "alias_name": "datapassapply",
+          "children": [],
+          "name": "权限审批",
+          "url": "/merchant/setting/datapassapply"
+        },
+        {
+          "alias_name": "baseexport",
+          "children": [],
+          "name": "导出列表",
+          "url": "/merchant/setting/baseexport"
+        },
+        {
+          "alias_name": "operatorlogs",
+          "children": [],
+          "name": "操作日志",
+          "url": "/merchant/setting/operatorlogs"
+        }
+      ],
+      "icon": "cog",
+      "name": "设置",
+      "url": "/merchant/setting"
+    },
+    {
+      "alias_name": "applications",
+      "children": [
+        {
+          "alias_name": "bspay",
+          "children": [
+            {
+              "alias_name": "user",
+              "name": "用户进件",
+              "url": "/merchant/applications/bspay/user"
+            },
+            {
+              "alias_name": "bspay_trades",
+              "name": "分账明细",
+              "url": "/merchant/applications/bspay/trades"
+            }
+          ],
+          "name": "斗拱分账",
+          "url": "/merchant/applications/bspay"
+        }
+      ],
+      "icon": "yingyong-01",
+      "name": "应用",
+      "url": "/merchant/applications"
+    }
+  ],
+  "origin": "https://demo-ecshopx.shopex123.com/merchant/dashboard"
+}

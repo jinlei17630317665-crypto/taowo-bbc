@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10213b">
+  <title>经营工作台 · 韬沃 BBC 多商户商城系统</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./admin.mjs"></script>
+</head>
+<body class="admin-body">
+  <a class="skip-admin" href="#admin-work">跳到工作区</a>
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <a class="admin-brand" href="./admin.html?role=platform">
+      <span class="admin-brand-mark"><img src="./assets/logo.png" width="30" height="30" alt=""></span>
+      <span><strong>韬沃 BBC</strong><small>多商户商城系统</small></span>
+    </a>
+    <div class="admin-sidebar-caption">经营管理 <span id="admin-module-count"></span></div>
+    <nav class="admin-menu" id="admin-menu" aria-label="管理菜单"></nav>
+    <a class="admin-sidebar-foot" href="./login.html"><span id="sidebar-switch-icon"></span><span>返回登录入口</span></a>
+  </aside>
+  <div class="admin-shell">
+    <header class="admin-topbar" id="admin-topbar"></header>
+    <nav class="admin-history" id="admin-history" aria-label="最近打开页面"></nav>
+    <main class="admin-work" id="admin-work" tabindex="-1"><p class="admin-loading">正在加载经营工作台…</p></main>
+  </div>
+  <dialog class="admin-drawer" id="admin-drawer" aria-labelledby="admin-drawer-title"></dialog>
+  <dialog class="admin-search-dialog" id="admin-search-dialog" aria-labelledby="admin-search-title"></dialog>
+  <p class="admin-notice" id="admin-notice" role="status" hidden></p>
+</body>
+</html>

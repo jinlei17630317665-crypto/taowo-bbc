@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Office temporary lock files
+~$*.xlsx
+~$*.docx
+~$*.pptx
+*.tmp
+
+# Logs & Dependencies
+*.log
+node_modules/
+pdf_preview/

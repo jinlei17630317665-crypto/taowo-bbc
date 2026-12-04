@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="逛韬沃 BBC 商城的数码、家居、个护和食品店铺，选购商品、领取优惠券并查看订单。">
+  <title>韬沃 BBC 多商户商城系统</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="buyer.css">
+  <link rel="stylesheet" href="store-pc.css">
+  <script type="module" src="buyer.mjs"></script>
+</head>
+<body class="pc-store">
+  <svg class="pc-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pc-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="pc-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.25"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></symbol>
+    <symbol id="pc-cart" viewBox="0 0 24 24"><path d="M2 4h3l2.5 11h11.8l2.3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+    <symbol id="pc-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="pc-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="pc-coupon" viewBox="0 0 24 24"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4V6Zm9 0v3m0 3v1m0 3v2"/></symbol>
+  </svg>
+  <div data-buyer data-channel="pc" class="pc-shell">
+    <a class="pc-skip" href="#main-content">跳到商城内容</a>
+    <header class="pc-header" id="store-top">
+      <div class="pc-header-main pc-frame">
+        <a class="pc-brand" href="store-pc.html" aria-label="韬沃 BBC 多商户商城系统首页">
+          <img src="assets/logo.png" width="260" height="60" alt="韬沃科技">
+          <span>BBC 商城</span>
+        </a>
+        <form data-buyer-search class="pc-search" role="search" aria-label="搜索商城商品">
+          <label class="pc-sr-only" for="pc-query">商品、品牌或店铺</label>
+          <input id="pc-query" name="query" type="search" maxlength="80" placeholder="搜索商品、品牌或店铺" autocomplete="off">
+          <button type="submit" aria-label="搜索商品"><svg class="pc-icon" aria-hidden="true"><use href="#pc-search"/></svg><span>搜索</span></button>
+        </form>
+        <div class="pc-header-actions">
+          <button type="button" class="pc-account" data-buyer-action="account"><svg class="pc-icon" aria-hidden="true"><use href="#pc-person"/></svg><span>会员中心</span></button>
+          <button type="button" class="pc-cart" data-buyer-action="cart"><svg class="pc-icon" aria-hidden="true"><use href="#pc-cart"/></svg><span>购物车</span><span data-buyer-cart-count>0</span></button>
+        </div>
+      </div>
+      <div class="pc-nav-shell">
+        <div class="pc-nav-inner pc-frame">
+          <nav class="pc-main-nav" aria-label="商城导航">
+            <a href="#store-top" class="pc-home-link" aria-current="page">商城首页</a>
+            <a href="#catalog" data-buyer-category="digital">数码3C</a>
+            <a href="#catalog" data-buyer-category="home">品质家居</a>
+            <a href="#catalog" data-buyer-category="care">植萃个护</a>
+            <a href="#catalog" data-buyer-category="food">臻选食品</a>
+            <a href="#stores">精选店铺</a>
+          </nav>
+          <div class="pc-nav-tools">
+            <button type="button" data-buyer-action="coupons"><svg class="pc-icon" aria-hidden="true"><use href="#pc-coupon"/></svg>领券中心</button>
+            <button type="button" data-buyer-action="orders">我的订单</button>
+            <details class="pc-switch">
+              <summary>切换端口<svg class="pc-icon" aria-hidden="true"><use href="#pc-chevron"/></svg></summary>
+              <div class="pc-switch-list">
+                <a href="store-h5.html">H5 买家商城</a>
+                <a href="admin.html?role=platform">平台管理端</a>
+                <a href="admin.html?role=merchant">商家管理端</a>
+                <a href="admin.html?role=shop">入驻门店端</a>
+                <a href="login.html">登录入口</a>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="pc-frame">
+      <section class="pc-hero" aria-labelledby="pc-title">
+        <div class="pc-hero-copy">
+          <h1 id="pc-title" data-buyer-cms-title>把好物，<br>选进日常。</h1>
+          <p data-buyer-cms-announcement>从智能数码到品质家居，逛不同店铺，把喜欢的好物放进同一辆购物车。</p>
+          <a href="#catalog" class="btn primary pc-hero-action" data-buyer-category="all">选购好物<svg class="pc-icon" aria-hidden="true"><use href="#pc-arrow"/></svg></a>
+        </div>
+        <figure class="pc-hero-media"><img src="assets/retail-hero.webp" alt="橡木桌面上的深蓝头戴耳机与暖光台灯" width="1440" height="960" fetchpriority="high"></figure>
+      </section>
+
+      <section class="pc-shops" id="stores" aria-labelledby="pc-shops-title">
+        <div class="pc-section-head">
+          <h2 id="pc-shops-title">精选店铺</h2>
+          <button type="button" data-buyer-action="shops" class="pc-line-action">浏览店铺<svg class="pc-icon" aria-hidden="true"><use href="#pc-arrow"/></svg></button>
+        </div>
+        <div data-buyer-shops data-limit="4" class="pc-shop-grid"></div>
+      </section>
+
+      <section class="pc-catalog" id="catalog" aria-labelledby="pc-catalog-title">
+        <div class="pc-section-head">
+          <h2 id="pc-catalog-title">全站商品</h2>
+          <p data-buyer-count class="pc-result-count" role="status" aria-live="polite"></p>
+        </div>
+        <div class="pc-filters">
+          <div class="pc-filter-first">
+            <div data-buyer-categories role="group" aria-label="商品分类" class="pc-category-options"></div>
+            <label class="pc-select"><span class="pc-sr-only">商品排序</span>
+              <select data-buyer-sort>
+                <option value="default">综合排序</option>
+                <option value="popular">销量优先</option>
+                <option value="price-asc">价格从低到高</option>
+                <option value="price-desc">价格从高到低</option>
+              </select>
+              <svg class="pc-icon" aria-hidden="true"><use href="#pc-chevron"/></svg>
+            </label>
+          </div>
+          <div class="pc-filter-second">
+            <div class="pc-filter-controls">
+              <div data-buyer-brands role="group" aria-label="品牌筛选"></div>
+              <label class="pc-select"><span class="pc-sr-only">价格区间</span>
+                <select data-buyer-price>
+                  <option value="any">不限价格</option>
+                  <option value="under50">低于 ¥50</option>
+                  <option value="50to100">¥50–100</option>
+                  <option value="over100">高于 ¥100</option>
+                </select>
+                <svg class="pc-icon" aria-hidden="true"><use href="#pc-chevron"/></svg>
+              </label>
+            </div>
+            <button class="pc-line-action pc-clear" type="button" data-buyer-action="clear">清除筛选</button>
+          </div>
+        </div>
+        <div data-buyer-products class="pc-product-grid" role="group" aria-label="商品列表"></div>
+      </section>
+      <noscript><p class="pc-noscript">请开启 JavaScript 以浏览商品和使用购物车。</p></noscript>
+    </main>
+    <footer class="pc-footer">
+      <div class="pc-frame">
+        <div class="pc-footer-top">
+          <a class="pc-brand" href="store-pc.html" aria-label="韬沃 BBC 多商户商城系统首页">
+            <img src="assets/logo.png" width="260" height="60" alt="韬沃科技">
+            <span>BBC 商城</span>
+          </a>
+          <nav class="pc-footer-links" aria-label="购物帮助">
+            <button type="button" data-buyer-action="account">会员中心</button>
+            <button type="button" data-buyer-action="orders">订单与售后</button>
+            <button type="button" data-buyer-action="coupons">领券中心</button>
+            <a href="store-h5.html">移动商城</a>
+          </nav>
+        </div>
+        <div class="pc-footer-end"><p>© 2026 韬沃科技 · 沪ICP备17015232号-3</p><p>上海市徐汇区桂平路555号 <a href="tel:4006162108">400-616-2108</a></p></div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

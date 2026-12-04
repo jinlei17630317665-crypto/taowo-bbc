@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="韬沃 BBC 多商户商城系统管理端登录">
+<title>管理端登录 · 韬沃 BBC 多商户商城系统</title>
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="login.css">
+<script type="module" src="login.mjs"></script>
+</head><body class="portal">
+<header class="portal-head">
+  <a class="portal-brand" href="login.html"><span class="brand-plate"><img src="assets/logo.png" alt="韬沃科技" width="130" height="30"></span><strong>韬沃 BBC 多商户商城系统</strong></a>
+  <a href="store-pc.html" class="portal-back">进入买家商城 <span aria-hidden="true">↗</span></a>
+</header>
+<main class="portal-main">
+  <section class="portal-intro" aria-labelledby="portal-title">
+    <div class="portal-copy">
+      <h1 id="portal-title">多商户商城<br>运营工作台</h1>
+      <p>从商户入驻到门店履约，在对应工作台查看商品、订单和结算。</p>
+    </div>
+    <div class="portal-map" aria-hidden="true">
+      <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+      <div class="map-core"><span>BBC</span></div>
+      <div class="map-node map-platform"><i></i> 平台运营</div>
+      <div class="map-node map-merchant"><i></i> 商户管理</div>
+      <div class="map-node map-shop"><i></i> 门店经营</div>
+    </div>
+  </section>
+  <section class="portal-sign" aria-labelledby="login-title">
+    <div class="sign-inner">
+      <h2 id="login-title">登录工作台</h2>
+      <p class="sign-intro">请选择所需的管理端。</p>
+      <div class="role-tabs" role="tablist" aria-label="管理端">
+        <button id="role-platform" type="button" role="tab" aria-selected="true" aria-controls="portal-fields" data-role="platform">平台端</button>
+        <button id="role-merchant" type="button" role="tab" aria-selected="false" aria-controls="portal-fields" tabindex="-1" data-role="merchant">商家管理端</button>
+        <button id="role-shop" type="button" role="tab" aria-selected="false" aria-controls="portal-fields" tabindex="-1" data-role="shop">入驻门店端</button>
+      </div>
+      <div id="portal-fields" role="tabpanel" aria-labelledby="role-platform">
+        <p id="role-description" class="role-description">平台运营、商品审核及全局结算。</p>
+        <form id="portal-form">
+          <label for="portal-name">账号</label>
+          <input id="portal-name" name="name" autocomplete="off" required placeholder="输入本地走查账号">
+          <label for="portal-password">密码</label>
+          <div class="password-field">
+            <input id="portal-password" name="password" type="password" autocomplete="off" required placeholder="输入密码">
+            <button id="show-password" type="button" aria-pressed="false">显示</button>
+          </div>
+          <p id="portal-error" role="alert" hidden></p>
+          <button type="submit" class="btn primary sign-submit">进入平台端 <span aria-hidden="true">→</span></button>
+        </form>
+        <button type="button" class="quick-account" id="quick-account">一键填入走查账号</button>
+      </div>
+      <div class="sign-links"><a href="store-pc.html">PC 买家商城 <span aria-hidden="true">↗</span></a><a href="store-h5.html">移动商城 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+</main>
+<footer class="portal-footer"><span>© 2026 韬沃科技</span><span>韬沃 BBC 多商户商城系统</span></footer>
+</body></html>
+

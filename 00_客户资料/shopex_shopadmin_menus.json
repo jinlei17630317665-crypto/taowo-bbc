@@ -1,0 +1,416 @@
+{
+  "loginType": "distributor",
+  "menus": [
+    {
+      "alias_name": "entity",
+      "children": [
+        {
+          "alias_name": "goodsphysical",
+          "children": [],
+          "name": "商品管理",
+          "url": "/shopadmin/entity/goodsphysical"
+        },
+        {
+          "alias_name": "physicalupload",
+          "children": [],
+          "name": "商品导入",
+          "url": "/shopadmin/entity/physicalupload"
+        },
+        {
+          "alias_name": "goodsbrand",
+          "children": [],
+          "name": "商品品牌",
+          "url": "/shopadmin/entity/goodsbrand"
+        },
+        {
+          "alias_name": "goodscategory",
+          "children": [],
+          "name": "店铺分类",
+          "url": "/shopadmin/entity/goodscategory"
+        },
+        {
+          "alias_name": "itemtags",
+          "children": [],
+          "name": "商品标签",
+          "url": "/shopadmin/entity/itemtags"
+        },
+        {
+          "alias_name": "rate",
+          "children": [],
+          "name": "商品评价",
+          "url": "/shopadmin/entity/rate"
+        },
+        {
+          "alias_name": "brandmaterial",
+          "children": [],
+          "name": "素材管理",
+          "url": "/shopadmin/entity/brandmaterial"
+        }
+      ],
+      "icon": "shopping-bag",
+      "name": "商品",
+      "url": "/shopadmin/entity"
+    },
+    {
+      "alias_name": "order",
+      "children": [
+        {
+          "alias_name": "shoptradenormalorders",
+          "children": [],
+          "name": "全部订单",
+          "url": "/shopadmin/order/tradenormalorders"
+        },
+        {
+          "alias_name": "tradepayment",
+          "children": [],
+          "name": "交易单",
+          "url": "/shopadmin/order/tradepayment"
+        },
+        {
+          "alias_name": "aftersaleslist",
+          "children": [],
+          "name": "售后列表",
+          "url": "/shopadmin/order/aftersaleslist"
+        },
+        {
+          "alias_name": "aftersalesrefundlist",
+          "children": [],
+          "name": "退款单",
+          "url": "/shopadmin/order/aftersalesrefundlist"
+        },
+        {
+          "alias_name": "shippingtemplates",
+          "children": [],
+          "name": "运费模板",
+          "url": "/shopadmin/order/shippingtemplates"
+        },
+        {
+          "alias_name": "wl-logistics",
+          "children": [],
+          "name": "配送管理",
+          "url": "/shopadmin/order/logistics"
+        }
+      ],
+      "icon": "clipboard-list",
+      "name": "交易",
+      "url": "/shopadmin/order"
+    },
+    {
+      "alias_name": "member",
+      "children": [
+        {
+          "alias_name": "member-list-view",
+          "children": [
+            {
+              "alias_name": "member-send-coupons",
+              "name": "群发优惠券",
+              "url": "/shopadmin/member/member"
+            },
+            {
+              "alias_name": "members-lists",
+              "name": "会员列表",
+              "url": "/shopadmin/member/member/members-lists"
+            },
+            {
+              "alias_name": "member-export",
+              "name": "会员导出",
+              "url": "/shopadmin/member/member"
+            },
+            {
+              "alias_name": "member-tag",
+              "name": "打标签",
+              "url": "/shopadmin/member/member"
+            }
+          ],
+          "name": "会员管理",
+          "url": "/shopadmin/member/member"
+        }
+      ],
+      "icon": "gem1",
+      "name": "会员",
+      "url": "/shopadmin/member"
+    },
+    {
+      "alias_name": "store",
+      "children": [
+        {
+          "alias_name": "marketingdistributor",
+          "children": [],
+          "name": "店铺信息",
+          "url": "/shopadmin/store/marketingdistributor"
+        }
+      ],
+      "icon": "store-alt",
+      "name": "店铺",
+      "url": "/shopadmin/store"
+    },
+    {
+      "alias_name": "marketing",
+      "children": [
+        {
+          "alias_name": "coupon",
+          "children": [
+            {
+              "alias_name": "membermarketing",
+              "name": "优惠券管理",
+              "url": "/shopadmin/marketing/coupon/membermarketing"
+            },
+            {
+              "alias_name": "coupongive",
+              "name": "发券记录",
+              "url": "/shopadmin/marketing/coupon/coupongive"
+            }
+          ],
+          "name": "优惠券",
+          "url": "/shopadmin/marketing/coupon"
+        },
+        {
+          "alias_name": "marketingspluspricebuy",
+          "children": [],
+          "name": "加价购",
+          "url": "/shopadmin/marketing/Marketingspluspricebuy"
+        },
+        {
+          "alias_name": "marketingpackage",
+          "children": [],
+          "name": "组合购",
+          "url": "/shopadmin/marketing/marketingpackage"
+        },
+        {
+          "alias_name": "limitedtimesale",
+          "children": [],
+          "name": "限时优惠",
+          "url": "/shopadmin/marketing/marketing/limitedtimesale"
+        },
+        {
+          "alias_name": "goodslimit",
+          "children": [],
+          "name": "商品限购",
+          "url": "/shopadmin/marketing/goodslimit"
+        },
+        {
+          "alias_name": "marketingsfulldiscount",
+          "children": [],
+          "name": "满折",
+          "url": "/shopadmin/marketing/marketingsfulldiscount"
+        },
+        {
+          "alias_name": "marketingsfullminus",
+          "children": [],
+          "name": "满减",
+          "url": "/shopadmin/marketing/marketingsfullminus"
+        },
+        {
+          "alias_name": "marketingsfullgift",
+          "children": [],
+          "name": "满赠",
+          "url": "/shopadmin/marketing/marketingsfullgift"
+        },
+        {
+          "alias_name": "community",
+          "children": [
+            {
+              "alias_name": "communitychief",
+              "name": "团长管理",
+              "url": "/shopadmin/marketing/community/chief"
+            },
+            {
+              "alias_name": "communityactivity",
+              "name": "活动管理",
+              "url": "/shopadmin/marketing/community/activity"
+            },
+            {
+              "alias_name": "communityorder",
+              "name": "订单管理",
+              "url": "/shopadmin/marketing/community/order"
+            },
+            {
+              "alias_name": "communitygoods",
+              "name": "活动商品",
+              "url": "/shopadmin/marketing/community/communitygoods"
+            },
+            {
+              "alias_name": "communitysetting",
+              "name": "活动配置",
+              "url": "/shopadmin/marketing/community/setting"
+            },
+            {
+              "alias_name": "achievement",
+              "name": "团长业绩",
+              "url": "/shopadmin/marketing/community/achievement"
+            },
+            {
+              "alias_name": "withdraw",
+              "name": "提现申请",
+              "url": "/shopadmin/marketing/community/withdraw"
+            }
+          ],
+          "name": "社区团购",
+          "url": "/shopadmin/marketing/community"
+        }
+      ],
+      "icon": "gift",
+      "name": "营销",
+      "url": "/shopadmin/marketing"
+    },
+    {
+      "alias_name": "statistics",
+      "children": [
+        {
+          "alias_name": "distributordata",
+          "children": [],
+          "name": "店铺统计",
+          "url": "/shopadmin/statistics/distributordata"
+        },
+        {
+          "alias_name": "settlement",
+          "children": [
+            {
+              "alias_name": "summary",
+              "name": "结算汇总",
+              "url": "/shopadmin/statistics/financial/settlement/summary"
+            }
+          ],
+          "name": "结算",
+          "url": "/shopadmin/statistics/financial/settlement"
+        }
+      ],
+      "icon": "chart-bar",
+      "name": "报表",
+      "url": "/shopadmin/statistics"
+    },
+    {
+      "alias_name": "applications",
+      "children": [
+        {
+          "alias_name": "bspay",
+          "children": [
+            {
+              "alias_name": "user",
+              "name": "用户进件",
+              "url": "/shopadmin/applications/bspay/user"
+            },
+            {
+              "alias_name": "trades",
+              "name": "分账明细",
+              "url": "/shopadmin/applications/bspay/trades"
+            }
+          ],
+          "name": "斗拱分账",
+          "url": "/shopadmin/applications/bspay"
+        },
+        {
+          "alias_name": "adapay",
+          "children": [
+            {
+              "alias_name": "adapay_member_entry",
+              "name": "进件",
+              "url": "/shopadmin/applications/adapay/adapay_member_entry"
+            },
+            {
+              "alias_name": "adapay_trades",
+              "name": "分账",
+              "url": "/shopadmin/applications/adapay/adapay_trades"
+            },
+            {
+              "alias_name": "adapay_cash",
+              "name": "提现",
+              "url": "/shopadmin/applications/adapay/adapay_cash"
+            },
+            {
+              "alias_name": "adapay_member_info",
+              "name": "进件信息",
+              "url": "/shopadmin/applications/adapay/adapay_member_info"
+            }
+          ],
+          "name": "Adapay分账",
+          "url": "/shopadmin/applications/adapay"
+        },
+        {
+          "alias_name": "ec",
+          "children": [
+            {
+              "alias_name": "company-admin",
+              "name": "企业管理",
+              "url": "/shopadmin/applications/ec/company"
+            },
+            {
+              "alias_name": "enterprise-purchase-store-home",
+              "name": "内购模版",
+              "url": "/shopadmin/applications/ec/store-home"
+            },
+            {
+              "alias_name": "employee-admin",
+              "name": "员工管理",
+              "url": "/shopadmin/applications/ec/employee"
+            },
+            {
+              "alias_name": "purchase-admin",
+              "name": "活动管理",
+              "url": "/shopadmin/applications/ec/purchaseactivity"
+            },
+            {
+              "alias_name": "purchase-list",
+              "name": "订单管理",
+              "url": "/shopadmin/applications/ec/purchaseorder"
+            }
+          ],
+          "name": "企业购",
+          "url": "/shopadmin/applications/ec"
+        }
+      ],
+      "icon": "yingyong-01",
+      "name": "应用",
+      "url": "/shopadmin/applications"
+    },
+    {
+      "alias_name": "shopsetting",
+      "children": [
+        {
+          "alias_name": "distributor-staff",
+          "children": [
+            {
+              "alias_name": "Merchant-staff",
+              "name": "店铺管理员",
+              "url": "/shopadmin/shopsetting/staff/Merchantstaff"
+            },
+            {
+              "alias_name": "platformstaffroles",
+              "name": "店铺角色",
+              "url": "/shopadmin/shopsetting/staff/Merchantstaffroles"
+            },
+            {
+              "alias_name": "shopadmin_shopsetting_staff_selfdeliverystaff",
+              "name": "配送员",
+              "url": "/shopadmin/shopsetting/staff/selfdeliverystaff"
+            }
+          ],
+          "name": "账号管理",
+          "url": "/shopadmin/shopsetting/staff"
+        },
+        {
+          "alias_name": "shop-baseexport",
+          "children": [],
+          "name": "导出列表",
+          "url": "/shopadmin/shopsetting/baseexport"
+        },
+        {
+          "alias_name": "datapass",
+          "children": [
+            {
+              "alias_name": "applyDataPass",
+              "name": "权限申请",
+              "url": "/shopadmin/shopsetting/datapass/apply"
+            }
+          ],
+          "name": "脱敏数据",
+          "url": "/shopadmin/shopsetting/datapass"
+        }
+      ],
+      "icon": "cog",
+      "name": "设置",
+      "url": "/shopadmin/shopsetting"
+    }
+  ],
+  "origin": "https://demo-ecshopx.shopex123.com/shopadmin/shoplist"
+}
